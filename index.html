@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavuk Singhal — Data Scientist & AI Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory: #f5f0e8;
+      --cream: #ede7d9;
+      --ink: #1a1610;
+      --ink-light: #3d3429;
+      --gold: #b8902a;
+      --gold-light: #d4aa4a;
+      --warm-grey: #8a7f72;
+      --border: #d5c9b5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(26,22,16,0.08); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-light);
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative lines background */
+    #hero::after {
+      content: '';
+      position: absolute;
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse at center, rgba(184,144,42,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease 0.1s both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--ink-light);
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform: translateX(-101%);
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+    .btn:hover { color: var(--ivory); }
+    .btn:hover::before { transform: translateX(0); }
+    .btn-gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .btn-gold::before { background: var(--gold); }
+    .btn-gold:hover { color: var(--ivory); }
+
+    /* Ornamental divider */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 5rem 0 3rem;
+    }
+    .ornament-line { flex: 1; height: 1px; background: var(--border); }
+    .ornament-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ── SECTIONS ───────────────────────────────────────── */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 3rem;
+      color: var(--ink);
+    }
+
+    /* ── ABOUT ──────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .about-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .about-card-title {
+      font-size: 0.95rem;
+      color: var(--warm-grey);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .about-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+    }
+    .about-card-item svg { flex-shrink: 0; margin-top: 3px; }
+    .about-card-item a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .about-card-item a:hover { color: var(--gold); border-color: var(--gold); }
+
+    .about-text p {
+      color: var(--ink-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .skill-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid var(--border);
+      color: var(--ink-light);
+      transition: all 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── EXPERIENCE ─────────────────────────────────────── */
+    #experience { background: var(--cream); max-width: 100%; padding: 6rem 0; }
+    #experience > * { max-width: 1100px; margin-left: auto; margin-right: auto; padding: 0 4rem; }
+    #experience h2 { padding: 0 4rem; }
+
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3.5rem 3rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -4px; top: 8px;
+      width: 9px; height: 9px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .timeline-period {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+    .timeline-company {
+      font-size: 1rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .timeline-desc {
+      color: var(--ink-light);
+      font-size: 0.97rem;
+    }
+    .timeline-desc ul { padding-left: 1.25rem; }
+    .timeline-desc li { margin-bottom: 0.6rem; }
+
+    /* ── PUBLICATIONS ───────────────────────────────────── */
+    .pub-list { display: flex; flex-direction: column; gap: 0; }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .pub-item.visible { opacity: 1; transform: translateY(0); }
+    .pub-item:last-child { border-bottom: none; }
+
+    .pub-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      padding-top: 0.2rem;
+      text-align: right;
+    }
+
+    .pub-venue {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .pub-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+    .pub-authors {
+      font-size: 0.88rem;
+      color: var(--warm-grey);
+      font-style: italic;
+    }
+    .pub-authors strong { color: var(--ink-light); font-style: normal; }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .footer-name span { color: var(--gold); font-style: italic; }
+    footer p { font-size: 0.9rem; color: var(--warm-grey); margin-top: 2rem; }
+
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; }
+    .footer-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero, section { padding: 5rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-card { position: static; }
+      #experience > *, #experience h2 { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">B<span>.</span>S</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Data Scientist &amp; AI Researcher</p>
+    <h1>Bhavuk<br><em>Singhal</em></h1>
+    <p class="hero-sub">
+      Building intelligent systems at the intersection of NLP, geospatial AI, and machine learning — with publications at ACL, EMNLP, AAAI, and ICASSP.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:bhavuk0909@gmail.com" class="btn">Get in Touch</a>
+      <a href="https://linkedin.com/in/bhavuksinghal" target="_blank" class="btn btn-gold">LinkedIn</a>
+      <a href="https://scholar.google.com" target="_blank" class="btn">Google Scholar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Introduction</p>
+  <h2>About Me</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-name">Bhavuk Singhal</div>
+      <div class="about-card-title">Data Scientist, Meesho</div>
+      <div class="about-card-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <a href="mailto:bhavuk0909@gmail.com">bhavuk0909@gmail.com</a>
+      </div>
+      <div class="about-card-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.5 10.5 19.79 19.79 0 011.21 2.18 2 2 0 013.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        +91-6398966730
+      </div>
+      <div class="about-card-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <a href="https://linkedin.com/in/bhavuksinghal" target="_blank">linkedin.com/bhavuksinghal</a>
+      </div>
+      <div class="about-card-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        <a href="https://scholar.google.com" target="_blank">Google Scholar</a>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <p>
+        I am a Data Scientist at Meesho, where I lead and contribute to research at the intersection of 
+        geospatial AI, NLP, and large-scale machine learning. My work spans building production systems 
+        that serve millions of users, to publishing at top-tier venues like ACL, EMNLP, AAAI, and ICASSP.
+      </p>
+      <p>
+        My most recent work focuses on <em>GeoIndia</em> — a large-scale geocoding system that frames 
+        Indian address resolution as a sequence-to-sequence problem over hierarchical spatial tokens, 
+        achieving over 50% reduction in mean location error compared to Google Maps baselines.
+      </p>
+      <p>
+        Prior to Meesho, I contributed to NLP research at Uniphore (intent detection, inverse text normalization) 
+        and spent time as a Data Science intern at Swiggy building multilingual speech recognition systems. 
+        I also had the privilege of conducting research at IISc Bangalore on whispered speech corpora and 
+        deep learning for device classification.
+      </p>
+      <p>
+        I hold a B.Tech in Information Technology from Dr. A.P.J. Abdul Kalam Technical University (2018–2022).
+      </p>
+      <div class="skills-row">
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Geospatial AI</span>
+        <span class="skill-tag">Graph Neural Networks</span>
+        <span class="skill-tag">Seq2Seq Models</span>
+        <span class="skill-tag">Speech Recognition</span>
+        <span class="skill-tag">Fraud Detection</span>
+        <span class="skill-tag">Large Language Models</span>
+        <span class="skill-tag">RAG Pipelines</span>
+        <span class="skill-tag">Contrastive Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+  <p class="section-label" style="padding:0 4rem;display:block;">Career</p>
+  <h2>Work Experience</h2>
+  <section style="padding-top:0;">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-period">Feb 2024 — Present</div>
+        <div class="timeline-role">Data Scientist</div>
+        <div class="timeline-company">Meesho, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Built <strong>GeoIndia</strong>, a GenAI-powered geocoding system framing Indian address resolution as Seq2Seq learning over H3 spatial tokens (Flan-T5). Achieved &gt;50% reduction in mean location error and &gt;85% reduction at p99 vs. Google Maps.</li>
+            <li>Developed <strong>GeoIndia V2</strong> with a novel Key Modulated Cross-Attention (KMCA) mechanism fusing Graphormer spatial topology with linguistic semantics — improving 1km accuracy to ~89%.</li>
+            <li>Built a weight prediction model eliminating 10–20% no-prediction gaps and improving accuracy by 15–20%, directly correcting pricing leakage and improving platform profitability.</li>
+            <li>Spearheaded the team's research charter, driving publications at CIKM, AAAI, EMNLP, and ACL. Contributed to IIT hiring through technical interviews and model evaluation discussions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Aug 2022 — Jan 2024</div>
+        <div class="timeline-role">Associate AI Scientist</div>
+        <div class="timeline-company">Uniphore, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Developed a joint multilingual PostASR correction &amp; Inverse Text Normalization (ITN) model, eliminating the need for separate task-specific and language-specific models.</li>
+            <li>First-authored <strong>IntenDD</strong>, a unified contrastive learning framework for intent detection and discovery in task-oriented dialogue, accepted at EMNLP 2023.</li>
+            <li>Published research on scaling neural ITN for agglutinative low-resource Tamil at EMNLP 2023 Industry Track.</li>
+            <li>Worked on zero-shot intent detection, NER, RAG pipelines, and online learning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Jan 2022 — Jul 2022</div>
+        <div class="timeline-role">Data Scientist Intern</div>
+        <div class="timeline-company">Swiggy, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Built a multilingual speech recognition model (Wav2Vec2.0) to transcribe millions of daily calls between customers and delivery partners. Reduced WER from 80%+ to ~30%.</li>
+            <li>Published findings at the 24th International Conference on Speech and Computer, 2022.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Nov 2020 — Oct 2021</div>
+        <div class="timeline-role">Research Intern</div>
+        <div class="timeline-company">Indian Institute of Science (IISc), Bangalore</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Created <strong>wSPIRE</strong> — the largest multi-device corpus for whispered speech to date. Published at O-COCOSDA 2021.</li>
+            <li>Designed a Dual Attention Pooling Network for recording device classification. Accepted at ICASSP 2022.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <p class="section-label">Research</p>
+  <h2>Selected Publications</h2>
+  <div class="pub-list">
+
+    <div class="pub-item">
+      <div class="pub-num">01</div>
+      <div>
+        <span class="pub-venue">ACL 2026</span>
+        <div class="pub-title">Grounded Multimodal In-Context Learning for Product Weight Estimation at Scale in E-commerce</div>
+        <div class="pub-authors"><strong>B. Singhal</strong>, A. Kesari, R. Yadav</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">02</div>
+      <div>
+        <span class="pub-venue">ACL 2026</span>
+        <div class="pub-title">TrendPulse: A Simple yet Efficient Framework for Capturing Viral E-Commerce Spikes via LLM-Driven Contextualization</div>
+        <div class="pub-authors">A. Jain, D. Gupta, <strong>B. Singhal</strong>, D. Jindal, V. Rongata, R. Yadav</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">03</div>
+      <div>
+        <span class="pub-venue">AAAI IAAI 2026</span>
+        <div class="pub-title">TRUST: Transaction Risk via Unified Sequence and Topology</div>
+        <div class="pub-authors">R. Yerramsetty, <strong>B. Singhal</strong>, S. Jain, A. Garg, K. Tanwar, A. Aditya, D. Mukherjee</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">04</div>
+      <div>
+        <span class="pub-venue">AAAI IAAI 2026</span>
+        <div class="pub-title">A Unified Geospatial Clustering Framework to Identify Varying Density Clusters in E-Commerce Logistics</div>
+        <div class="pub-authors">A. Tiwari, <strong>B. Singhal</strong>, A. Aditya, S. Jain, D. Mukherjee</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">05</div>
+      <div>
+        <span class="pub-venue">CIKM 2025</span>
+        <div class="pub-title">GeoIndia V2: A Unified Graph and Language Model for Context-Aware Geocoding</div>
+        <div class="pub-authors">A. Tiwari, <strong>B. Singhal</strong>, A. Aditya, S. Jain, D. Mukherjee</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">06</div>
+      <div>
+        <span class="pub-venue">EMNLP 2024</span>
+        <div class="pub-title">GeoIndia: A Seq2Seq Geocoding Approach for Indian Addresses</div>
+        <div class="pub-authors"><strong>B. Singhal</strong>, A. Aditya, L. Todwal, S. Jain, D. Mukherjee</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">07</div>
+      <div>
+        <span class="pub-venue">EMNLP 2023</span>
+        <div class="pub-title">IntenDD: A Unified Contrastive Learning Approach for Intent Detection and Discovery</div>
+        <div class="pub-authors"><strong>B. Singhal</strong>, A. Gupta, Shivasankaran V. P., A. Krishna</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">08</div>
+      <div>
+        <span class="pub-venue">EMNLP Industry 2023</span>
+        <div class="pub-title">Scaling Neural ITN for Numbers and Temporal Expressions in Tamil: Findings for an Agglutinative Low-resource Language</div>
+        <div class="pub-authors"><strong>B. Singhal</strong>, S. Gopalan, A. Krishna, M. Chetlur</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">09</div>
+      <div>
+        <span class="pub-venue">ICASSP 2022</span>
+        <div class="pub-title">Dual Attention Pooling Network for Recording Device Classification using Neutral and Whispered Speech</div>
+        <div class="pub-authors">A. R. Naini, <strong>B. Singhal</strong>, P. K. Ghosh</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-num">10</div>
+      <div>
+        <span class="pub-venue">O-COCOSDA 2021</span>
+        <div class="pub-title">wSPIRE: A Parallel Multi-Device Corpus in Neutral and Whispered Speech</div>
+        <div class="pub-authors"><strong>B. Singhal</strong>, A. R. Naini, P. K. Ghosh</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="ornament" style="justify-content:center; margin:0 0 3rem;">
+    <div class="ornament-line" style="max-width:120px;"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line" style="max-width:120px;"></div>
+  </div>
+  <div class="footer-name">Bhavuk <span>Singhal</span></div>
+  <div class="footer-links">
+    <a href="mailto:bhavuk0909@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/bhavuksinghal" target="_blank">LinkedIn</a>
+    <a href="https://scholar.google.com" target="_blank">Google Scholar</a>
+  </div>
+  <p>© 2026 Bhavuk Singhal · Built with care</p>
+</footer>
+
+<script>
+  // Nav scroll shadow
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.timeline-item, .pub-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
